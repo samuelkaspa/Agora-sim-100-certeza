@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💎 Nossa História no Minecraft - Ketlly 💎</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="particles"></div>
+<button class="back-btn" id="backBtn" onclick="goHub()">← voltar</button>
+<div id="notif" class="notif"></div>
+
+<!-- ===================== TITLE ===================== -->
+<div class="screen active" id="screen-title">
+  <div class="title-deco">🌸🌷💎🌷🌸</div>
+  <div class="title-main">Nossa História<br>no Minecraft</div>
+  <div class="title-sub">❤️ eu e a Ketlly ❤️</div>
+  <span class="heart-big">💕</span>
+  <div class="title-cards">
+    <div class="title-card">🏠 construindo juntos</div>
+    <div class="title-card">💎 encontrando diamantes</div>
+    <div class="title-card">🐾 zoo dos cachorrinhos</div>
+  </div>
+  <button class="btn btn-primary" onclick="startGame()">começar a história ✨</button>
+</div>
+
+<!-- ===================== HUB ===================== -->
+<div class="screen" id="screen-hub">
+  <div class="hub-title">🗺️ Escolha a Aventura!</div>
+  <div class="hub-sub">capítulos da nossa história fofa 💖</div>
+
+  <div class="hub-progress-row">
+    <span class="hub-progress-label">💕 progresso</span>
+    <div class="progress-bar"><div class="progress-fill" id="mainProgress" style="width:0%"></div></div>
+    <span style="font-size:0.82rem;font-weight:800;color:var(--rose)" id="progressText">0/7</span>
+  </div>
+
+  <div class="hub-grid">
+    <div class="hub-card" id="card-g1" onclick="goTo('g1')">
+      <span class="completed-badge">✓</span>
+      <span class="lock-badge" style="display:none"></span>
+      <span class="card-icon">📱</span>
+      <div class="card-title">Como Tudo Começou</div>
+      <div class="card-desc">o oi do tiktok que mudou tudo 🌸</div>
+    </div>
+    <div class="hub-card locked" id="card-g2" onclick="tryCard('g2')">
+      <span class="completed-badge">✓</span>
+      <span class="lock-badge">🔒</span>
+      <span class="card-icon">🎡</span>
+      <div class="card-title">Roleta do Flerte</div>
+      <div class="card-desc">gire e descubra o que ele sente 💜</div>
+    </div>
+    <div class="hub-card locked" id="card-g3" onclick="tryCard('g3')">
+      <span class="completed-badge">✓</span>
+      <span class="lock-badge">🔒</span>
+      <span class="card-icon">💖</span>
+      <div class="card-title">Coração de Blocos</div>
+      <div class="card-desc">construa com amor pixel a pixel</div>
+    </div>
+    <div class="hub-card locked" id="card-g4" onclick="tryCard('g4')">
+      <span class="completed-badge">✓</span>
+      <span class="lock-badge">🔒</span>
+      <span class="card-icon">❓</span>
+      <div class="card-title">Quiz da Nossa Story</div>
+      <div class="card-desc">quanto você sabe sobre a gente? 🌷</div>
+    </div>
+    <div class="hub-card locked" id="card-g5" onclick="tryCard('g5')">
+      <span class="completed-badge">✓</span>
+      <span class="lock-badge">🔒</span>
+      <span class="card-icon">🔨</span>
+      <div class="card-title">Crafting do Amor</div>
+      <div class="card-desc">crie itens especiais da nossa história</div>
+    </div>
+    <div class="hub-card locked" id="card-g6" onclick="tryCard('g6')">
+      <span class="completed-badge">✓</span>
+      <span class="lock-badge">🔒</span>
+      <span class="card-icon">⭐</span>
+      <div class="card-title">Chuva de Estrelas</div>
+      <div class="card-desc">pegue os desejos antes que caiam 🌠</div>
+    </div>
+    <div class="hub-card locked" id="card-g7" onclick="tryCard('g7')">
+      <span class="completed-badge">✓</span>
+      <span class="lock-badge">🔒</span>
+      <span class="card-icon">💌</span>
+      <div class="card-title">Carta Secreta</div>
+      <div class="card-desc">uma mensagem especial só pra você</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== G1: HISTÓRIA ===================== -->
+<div class="screen" id="screen-g1">
+  <div class="game-header">📱 Como Tudo Começou</div>
+  <div class="game-box">
+    <div class="story-chars">
+      <div>
+        <div class="char-sprite">🧑‍💻</div>
+        <div class="char-name">eu 💙</div>
+      </div>
+      <div style="display:flex;align-items:center;font-size:2rem">💕</div>
+      <div>
+        <div class="char-sprite">👧</div>
+        <div class="char-name">Ketlly 🌸</div>
+      </div>
+    </div>
+    <div class="story-hearts">
+      <span class="story-heart">🌸</span>
+      <span class="story-heart">💖</span>
+      <span class="story-heart">🌸</span>
+    </div>
+    <div id="storyText"></div>
+    <div style="margin-top:16px;text-align:center">
+      <button class="btn btn-primary" id="storyBtn" onclick="nextStory()">próximo 💕</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== G2: ROLETA ===================== -->
+<div class="screen" id="screen-g2">
+  <div class="game-header">🎡 Roleta do Flerte</div>
+  <div class="game-box">
+    <p style="text-align:center;font-size:0.9rem;color:var(--text2);font-weight:700;margin-bottom:4px">
+      gire a roleta e descubra um momento especial da nossa história! 💕
+    </p>
+    <div class="flert-dots" id="flertDots"></div>
+    <div class="roleta-wrap">
+      <div class="roleta-arrow"></div>
+      <div class="roleta-container" id="roleta" onclick="spinRoleta()">
+        <div class="roleta-center">💕</div>
+      </div>
+    </div>
+    <div class="flert-card" id="flertCard">
+      <div class="flert-text" id="flertText"></div>
+      <div class="flert-emojis" id="flertEmojis"></div>
+    </div>
+    <div style="text-align:center;margin-top:12px">
+      <button class="btn btn-lavender" id="roletaBtn" onclick="spinRoleta()">girar 🌸</button>
+    </div>
+    <p style="text-align:center;font-size:0.8rem;color:var(--text2);margin-top:8px" id="roletaStatus"></p>
+  </div>
+</div>
+
+<!-- ===================== G3: CORAÇÃO ===================== -->
+<div class="screen" id="screen-g3">
+  <div class="game-header">💖 Coração de Blocos</div>
+  <div class="game-box">
+    <p style="text-align:center;font-size:0.9rem;color:var(--text2);font-weight:700;margin-bottom:10px">
+      clique nos blocos para construir nosso coração! 🏠
+    </p>
+    <div class="mc-heart-grid" id="heartGrid"></div>
+    <div style="display:flex;gap:8px;justify-content:center;margin:12px 0;flex-wrap:wrap">
+      <span style="font-size:0.82rem;font-weight:700;color:var(--text2)">blocos restantes:</span>
+      <span style="font-size:0.82rem;font-weight:800;color:var(--rose)" id="blockCount">0</span>
+    </div>
+    <div style="text-align:center">
+      <button class="btn btn-primary" id="heartCompleteBtn" style="display:none" onclick="completeHeart()">nosso coração está completo! 💕</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== G4: QUIZ ===================== -->
+<div class="screen" id="screen-g4">
+  <div class="game-header">❓ Quiz da Nossa Story</div>
+  <div class="game-box">
+    <div class="quiz-counter" id="quizCounter">pergunta 1 de 6 🌸</div>
+    <div class="score-display" id="quizScore">pontos: 0 ⭐</div>
+    <div class="cute-divider">🌸 · 💕 · 🌸</div>
+    <div class="quiz-q" id="quizQ"></div>
+    <div class="quiz-opts" id="quizOpts"></div>
+    <div id="quizHint" style="display:none;margin-top:12px;background:var(--peach);border-radius:14px;padding:12px 16px;font-size:0.88rem;font-weight:700;color:var(--text);line-height:1.5;border:2px solid var(--gold)"></div>
+    <div style="text-align:center;margin-top:12px">
+      <button class="btn btn-gold" id="quizNextBtn" style="display:none" onclick="nextQuiz()">próxima pergunta 💫</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== G5: CRAFT ===================== -->
+<div class="screen" id="screen-g5">
+  <div class="game-header">🔨 Crafting do Amor</div>
+  <div class="game-box">
+    <p style="text-align:center;font-size:0.9rem;color:var(--text2);font-weight:700;margin-bottom:10px">
+      arraste os itens para criar algo especial! 💕
+    </p>
+    <div class="inventory" id="craftInventory"></div>
+    <div class="craft-container">
+      <div class="craft-grid" id="craftGrid"></div>
+      <div class="craft-arrow">→</div>
+      <div class="craft-result" id="craftResult">❓</div>
+    </div>
+    <div class="craft-hint" id="craftHint"></div>
+    <div style="text-align:center;margin-top:12px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+      <button class="btn btn-lavender" onclick="clearCraft()">limpar grade 🧹</button>
+      <button class="btn btn-primary" id="craftCompleteBtn" style="display:none" onclick="completeCraft()">usar item! ✨</button>
+    </div>
+    <div style="text-align:center;margin-top:8px;font-size:0.82rem;color:var(--text2);font-weight:700" id="craftStatus"></div>
+  </div>
+</div>
+
+<!-- ===================== G6: STAR CATCH ===================== -->
+<div class="screen" id="screen-g6">
+  <div class="game-header">⭐ Chuva de Estrelas</div>
+  <div class="game-box">
+    <p style="text-align:center;font-size:0.9rem;color:var(--text2);font-weight:700;margin-bottom:8px">
+      pegue as estrelas antes que caiam! cada uma é um desejo 🌠
+    </p>
+    <div style="display:flex;gap:16px;justify-content:center;align-items:center;margin-bottom:8px">
+      <div class="star-counter">⭐ <span id="starCount">0</span></div>
+      <div class="star-timer">⏱️ <span id="starTimer">20</span>s</div>
+    </div>
+    <div class="star-field" id="starField"></div>
+    <div style="text-align:center;margin-top:12px">
+      <button class="btn btn-gold" id="starStartBtn" onclick="startStars()">começar! 🌟</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== G7: CARTA ===================== -->
+<div class="screen" id="screen-g7">
+  <div class="game-header">💌 Carta Especial</div>
+  <div class="letter-paper">
+    <div class="letter-lines"></div>
+    <div class="letter-deco">🌸 💕 🌷 💕 🌸</div>
+    <div class="letter-text" id="letterText"></div>
+    <div class="letter-sig">com amor, eu 💙</div>
+  </div>
+  <div style="margin-top:16px;text-align:center">
+    <button class="btn btn-primary" onclick="finishStory()">ir para o final 💕</button>
+  </div>
+</div>
+
+<!-- ===================== FINAL ===================== -->
+<div class="screen" id="screen-g10">
+  <span class="final-heart">💕</span>
+  <div class="final-title">Nossa História é Perfeita!</div>
+  <div class="cute-divider">🌸 🌷 💎 🌷 🌸</div>
+  <div class="final-text">
+    De um "oi" no TikTok para casas, zoológicos e cachorrinhos no Minecraft...
+    você foi a melhor coisa que eu encontrei em qualquer servidor 🏠💕<br><br>
+    Obrigado por ser minha bb. Por cada risada, cada construção, cada momento afk
+    que me fez sentir saudade sua. Essa aventura com você é a mais linda que eu já tive. 🌸
+  </div>
+  <div class="final-badges">
+    <div class="badge">🏠 construtora</div>
+    <div class="badge">🐾 amante de cachorros</div>
+    <div class="badge">💕 minha bb</div>
+  </div>
+  <button class="btn btn-primary" style="margin-top:12px" onclick="triggerConfetti()">celebrar! 🎉</button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
